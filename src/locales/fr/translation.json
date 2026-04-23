@@ -1,0 +1,238 @@
+{
+  "nav": {
+    "home": "ACCUEIL",
+    "services": "SERVICES",
+    "contact": "CONTACT",
+    "blog": "BLOG"
+  },
+  "hero": {
+    "label": "• Ensemble Vers un Maroc Numérique",
+    "title1": "Nous Créons des",
+    "title2": "Solutions Digitales Puissantes",
+    "subtitle": "Advanced Agency est une agence digitale orientée résultats, basée à Agadir, Maroc. Nous concevons et développons des solutions web, mobile et IA évolutives qui aident les entreprises à croître plus vite et à se démarquer.",
+    "cta": "Construisons Ensemble",
+    "cta2": "Voir nos Travaux"
+  },
+  "methodology": {
+    "title": "Notre Méthodologie",
+    "subtitle": "De l'insight à l'activation",
+    "description": "Nous adoptons une approche stratégique et créative pour transformer vos défis en opportunités digitales. Notre méthodologie éprouvée garantit des résultats mesurables et durables."
+  },
+  "services": {
+    "pageTitle": "Nos Services",
+    "pageSubtitle": "Solutions digitales complètes adaptées à votre entreprise",
+    "title": "Nos Services",
+    "subtitle": "Solutions digitales complètes",
+    "mobile": {
+      "title": "Développement Mobile",
+      "description": "Applications iOS et Android natives et cross-platform construites avec React Native, Flutter et technologies natives pour des performances optimales."
+    },
+    "web": {
+      "title": "Développement Web",
+      "description": "Sites web modernes, rapides et responsive utilisant React, Next.js, Laravel et les technologies web de pointe."
+    },
+    "ecommerce": {
+      "title": "Solutions E-commerce",
+      "description": "Boutiques en ligne complètes avec gestion des produits, paiements sécurisés et commandes. Nous travaillons avec WooCommerce, WordPress, Shopify et des solutions sur mesure."
+    },
+    "ai": {
+      "title": "IA Agentique",
+      "description": "Chatbots intelligents, systèmes d'automatisation et solutions alimentées par l'IA qui transforment vos opérations commerciales."
+    },
+    "learnMore": "En savoir plus"
+  },
+  "about": {
+    "title": "À Propos",
+    "hero": {
+      "title": "À Propos",
+      "breadcrumb": "Accueil / À Propos"
+    },
+    "aboutUs": {
+      "label": "À Propos",
+      "title": "Nous Faisons Toujours le Meilleur",
+      "content": "Advanced Agency est une équipe passionnée d'experts digitaux basée à Technopole 1 Agadir Bay Morocco. Nous combinons créativité et technologie pour livrer des solutions web, mobile, e-commerce et IA puissantes qui aident les entreprises à croître et prospérer dans le monde digital.",
+      "cta": "Contactez-nous"
+    },
+    "skills": {
+      "title": "Nos Compétences",
+      "web": "Développement Web",
+      "mobile": "Développement Mobile",
+      "ai": "IA & Automatisation"
+    },
+    "story": {
+      "title": "Notre Histoire",
+      "content": "Advanced Agency est une agence digitale basée à Agadir, Maroc. Nous sommes passionnés par l'innovation et déterminés à aider les entreprises à réussir leur transformation numérique."
+    },
+    "vision": {
+      "title": "Vision",
+      "content": "Devenir le partenaire digital de référence au Maroc en offrant des solutions innovantes et sur mesure."
+    },
+    "mission": {
+      "title": "Mission",
+      "content": "Accompagner nos clients dans leur transformation digitale avec excellence et créativité."
+    },
+    "values": {
+      "title": "Nos Valeurs",
+      "innovation": {
+        "title": "Innovation",
+        "description": "Nous restons à la pointe de la technologie"
+      },
+      "excellence": {
+        "title": "Excellence",
+        "description": "Nous visons la perfection dans chaque projet"
+      },
+      "partnership": {
+        "title": "Partenariat",
+        "description": "Nous construisons des relations durables"
+      }
+    },
+    "stats": {
+      "projects": "Projets Réalisés",
+      "years": "Années d'Expérience",
+      "clients": "Clients Satisfaits",
+      "awards": "Certifications"
+    },
+    "skillsDesc": "Nous n'utilisons pas seulement la technologie — nous l'exploitons pour résoudre de vrais défis business. Notre équipe crée des solutions digitales rapides, évolutives et centrées sur l'utilisateur.",
+    "cta": {
+      "label": "Travaillez Avec Nous",
+      "title": "Nous Sommes Toujours Prêts à Construire Votre Vision Digitale",
+      "button": "Commencer"
+    }
+  },
+  "contact": {
+    "title": "CONTACTEZ-NOUS",
+    "letsTitle1": "Parlons",
+    "letsTitle2": "business.",
+    "letsTitle3": "Mais",
+    "letsTitle4": "vous d'abord.",
+    "joinTitle1": "Rejoignez-nous pour créer quelque chose de grand",
+    "addressTitle": "Adresse",
+    "connectWith": "Restez Connectés",
+    "openTime": "Horaires",
+    "schedule": "Lundi - Samedi : 9:00 - 22:00",
+    "heroSubtitle": "Contactez-nous pour un rendez-vous de solution design distinctive. Formulaire de support appelant chaque solution, laissez la danse des ingénieurs se réunir.",
+    "label": "• Contactez-nous",
+    "getInTouch": "ENTRER EN CONTACT",
+    "officeLocation": "Localisation du Bureau",
+    "workingHours": "Heures de Travail",
+    "communication": "Communication",
+    "findUs": "Nous Trouver →",
+    "learnMore": "En savoir plus →",
+    "support": "Support →",
+    "hours": "Lun-Sam: 9h - 22h / Dim: 9h - 18h",
+    "formFirstName": "Prénom *",
+    "formLastName": "Nom",
+    "formEmail": "Email *",
+    "formPhone": "Numéro de Téléphone",
+    "formService": "Sélectionner un Service",
+    "formMessage": "Votre Message",
+    "formSend": "Envoyer le Message",
+    "selectService": "Sélectionner un Service",
+    "serviceMobile": "Développement Mobile",
+    "serviceWeb": "Développement Web",
+    "serviceEcommerce": "E-commerce",
+    "serviceAI": "IA Agentique",
+    "serviceOther": "Autre",
+    "haveQuery": "Vous avez une question?",
+    "rightDesc": "Nous sommes là pour vous aider et répondre à toutes vos questions. Nous avons hâte de vous entendre et de discuter de la façon dont nous pouvons donner vie à votre vision digitale.",
+    "addressLabel": "Adresse",
+    "phoneLabel": "Téléphone",
+    "emailLabel": "Email",
+    "letsTalk": "Parlons-en",
+    "subtitle": "Parlons de votre projet",
+    "form": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "Email",
+      "phone": "Téléphone",
+      "projectType": "Type de projet",
+      "message": "Message",
+      "submit": "Envoyer",
+      "projectTypes": {
+        "mobile": "Application Mobile",
+        "web": "Développement Web",
+        "ecommerce": "E-commerce",
+        "ai": "IA Agentique",
+        "other": "Autre"
+      }
+    },
+    "info": {
+      "address": "Technopole 1 Agadir Bay Morocco",
+      "phone": "+212 666 571 808",
+      "email": "contact@advancedagency.ma"
+    }
+  },
+  "footer": {
+    "tagline": "Votre partenaire digital au Maroc",
+    "links": "Liens rapides",
+    "contactInfo": "Contact",
+    "followUs": "Suivez-nous",
+    "copyright": "© 2025 Advanced Agency. Tous droits réservés."
+  },
+  "serviceDetail": {
+    "technologies": "Technologies Utilisées",
+    "benefits": "Avantages",
+    "startProject": "Démarrer un Projet",
+    "backToServices": "Retour aux Services",
+    "interestedTitle": "Intéressé par ce service?",
+    "interestedSubtitle": "Contactez-nous pour discuter de votre projet",
+    "contactUs": "Nous Contacter",
+    "mobile": {
+      "title": "Développement Application Mobile",
+      "description": "Applications iOS et Android natives ou cross-platform construites avec React Native, Flutter et technologies natives pour des performances optimales.",
+      "fullDescription": "Nous créons des applications mobiles natives et cross-platform de haute qualité pour iOS et Android. Notre expertise couvre React Native, Flutter et le développement natif, garantissant des performances optimales et une expérience utilisateur exceptionnelle.",
+      "technologies": ["React Native", "Flutter", "iOS Native", "Android Native", "Firebase", "REST APIs"],
+      "benefits": [
+        "Applications performantes et réactives",
+        "Interface utilisateur intuitive",
+        "Compatible iOS et Android",
+        "Intégration API et services cloud",
+        "Maintenance et support continus"
+      ]
+    },
+    "web": {
+      "title": "Développement Web",
+      "description": "Sites web modernes, rapides et responsive utilisant React, Next.js, Laravel et les technologies web de pointe.",
+      "fullDescription": "Nous développons des sites web modernes, rapides et responsive qui captivent vos visiteurs. Des vitrines corporate aux applications web complexes, nous utilisons les dernières technologies pour créer des expériences web exceptionnelles.",
+      "technologies": ["React", "Next.js", "Laravel", "Node.js", "Tailwind CSS", "TypeScript"],
+      "benefits": [
+        "Design moderne et responsive",
+        "Performance optimisée (SEO)",
+        "Sécurité renforcée",
+        "Évolutivité garantie",
+        "Hébergement et maintenance"
+      ]
+    },
+    "ecommerce": {
+      "title": "Développement E-commerce",
+      "description": "Nous développons des boutiques en ligne complètes avec WooCommerce, WordPress, Shopify ou des solutions sur mesure, incluant la gestion des produits, paiements sécurisés et gestion des commandes.",
+      "fullDescription": "Lancez votre boutique en ligne avec une solution e-commerce complète et personnalisée. Nous gérons tout, de la gestion des produits aux paiements sécurisés, en passant par la logistique et le suivi des commandes.",
+      "technologies": ["WordPress", "WooCommerce", "Shopify", "Laravel", "React", "Stripe", "PayPal"],
+      "benefits": [
+        "Gestion complète des produits",
+        "Paiements sécurisés multiples",
+        "Suivi des commandes en temps réel",
+        "Intégration logistique",
+        "Tableau de bord analytique"
+      ]
+    },
+    "ai": {
+      "title": "Agentic AI",
+      "description": "Chatbots intelligents, systèmes d'automatisation et solutions alimentées par l'IA qui transforment vos opérations commerciales.",
+      "fullDescription": "Transformez votre entreprise avec l'intelligence artificielle. Nous développons des chatbots intelligents, des systèmes d'automatisation et des solutions IA personnalisées qui améliorent l'efficacité et l'expérience client.",
+      "technologies": ["OpenAI GPT", "LangChain", "Python", "TensorFlow", "Natural Language Processing", "Machine Learning"],
+      "benefits": [
+        "Chatbots conversationnels intelligents",
+        "Automatisation des processus",
+        "Analyse avancée des données",
+        "Support client 24/7",
+        "Personnalisation et apprentissage continu"
+      ]
+    }
+  },
+  "cta": {
+    "title": "Prêt à passer au digital ?",
+    "subtitle": "Discutons de votre projet",
+    "button": "Parlons-en"
+  }
+}

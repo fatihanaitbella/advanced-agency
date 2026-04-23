@@ -1,0 +1,238 @@
+{
+  "nav": {
+    "home": "HOME",
+    "services": "SERVICES",
+    "contact": "CONTACT",
+    "blog": "BLOG"
+  },
+  "hero": {
+    "label": "• Together Towards a Digital Morocco",
+    "title1": "We Build Powerful",
+    "title2": "Digital Solutions",
+    "subtitle": "Advanced Agency is a results-driven digital agency in Agadir, Morocco. We design and build scalable web, mobile, and AI solutions that help businesses grow faster, operate smarter, and stand out in a competitive digital world.",
+    "cta": "Let's Build Together",
+    "cta2": "View our Work"
+  },
+  "methodology": {
+    "title": "Our Methodology",
+    "subtitle": "From insight to activation",
+    "description": "We adopt a strategic and creative approach to transform your challenges into digital opportunities. Our proven methodology ensures measurable and sustainable results."
+  },
+  "services": {
+    "pageTitle": "Our Services",
+    "pageSubtitle": "Complete digital solutions tailored for your business",
+    "title": "Our Services",
+    "subtitle": "Complete digital solutions",
+    "mobile": {
+      "title": "Mobile App Development",
+      "description": "Native and cross-platform iOS and Android apps built with React Native, Flutter, and native technologies for optimal performance."
+    },
+    "web": {
+      "title": "Web Development",
+      "description": "Modern, fast, and responsive websites using React, Next.js, Laravel, and cutting-edge web technologies."
+    },
+    "ecommerce": {
+      "title": "E-commerce Solutions",
+      "description": "Complete online stores with product management, secure payments and orders. We work with WooCommerce, WordPress, Shopify and custom-built solutions."
+    },
+    "ai": {
+      "title": "Agentic AI",
+      "description": "Intelligent chatbots, automation systems, and AI-powered solutions that transform your business operations."
+    },
+    "learnMore": "Learn More"
+  },
+  "about": {
+    "title": "About Us",
+    "hero": {
+      "title": "About Us",
+      "breadcrumb": "Home / About Us"
+    },
+    "aboutUs": {
+      "label": "About Us",
+      "title": "We Always Make The Best",
+      "content": "Advanced Agency is a passionate team of digital experts based at Technopole 1 Agadir Bay Morocco. We combine creativity and technology to deliver powerful web, mobile, e-commerce and AI solutions that help businesses grow and thrive in the digital world.",
+      "cta": "Contact Us"
+    },
+    "skills": {
+      "title": "Our Skills",
+      "web": "Web Development",
+      "mobile": "Mobile Development",
+      "ai": "AI & Automation"
+    },
+    "story": {
+      "title": "Our Story",
+      "content": "Advanced Agency is a digital agency based in Agadir, Morocco. We are passionate about innovation and determined to help businesses succeed in their digital transformation."
+    },
+    "vision": {
+      "title": "Vision",
+      "content": "To become the leading digital partner in Morocco by offering innovative and tailored solutions."
+    },
+    "mission": {
+      "title": "Mission",
+      "content": "To support our clients in their digital transformation with excellence and creativity."
+    },
+    "values": {
+      "title": "Our Values",
+      "innovation": {
+        "title": "Innovation",
+        "description": "We stay at the forefront of technology"
+      },
+      "excellence": {
+        "title": "Excellence",
+        "description": "We aim for perfection in every project"
+      },
+      "partnership": {
+        "title": "Partnership",
+        "description": "We build lasting relationships"
+      }
+    },
+    "stats": {
+      "projects": "Projects Done",
+      "years": "Years Experience",
+      "clients": "Satisfied Clients",
+      "awards": "Certified Awards"
+    },
+    "skillsDesc": "We don't just use technology — we leverage it to solve real business challenges. Our team creates fast, scalable, and user-focused digital solutions that help brands grow and stand out in a competitive market.",
+    "cta": {
+      "label": "Work With Us",
+      "title": "We Are Always Ready To Build Your Digital Vision",
+      "button": "Get Started"
+    }
+  },
+  "contact": {
+    "title": "CONTACT US",
+    "letsTitle1": "Let's",
+    "letsTitle2": "talk business.",
+    "letsTitle3": "But",
+    "letsTitle4": "you first.",
+    "joinTitle1": "Join us in creating something great",
+    "addressTitle": "Address",
+    "connectWith": "Stay Connected",
+    "openTime": "Open Time",
+    "schedule": "Monday - Saturday : 9:00 - 22:00",
+    "heroSubtitle": "Reach out to us for a distinctive design solution appointment. Support form calling every solution, let dance of engineers convene.",
+    "label": "• Contact us",
+    "getInTouch": "GET IN TOUCH",
+    "officeLocation": "Office Location",
+    "workingHours": "Working Hours",
+    "communication": "Communication",
+    "findUs": "Find Us →",
+    "learnMore": "Learn more →",
+    "support": "Support →",
+    "hours": "Mon-Sat: 9Am - 10Pm / Sun: 9Am - 6Pm",
+    "formFirstName": "First Name *",
+    "formLastName": "Last Name",
+    "formEmail": "Email *",
+    "formPhone": "Phone Number",
+    "formService": "Select Service",
+    "formMessage": "Your Message",
+    "formSend": "Send Message",
+    "selectService": "Select Service",
+    "serviceMobile": "Mobile App Development",
+    "serviceWeb": "Web Development",
+    "serviceEcommerce": "E-commerce",
+    "serviceAI": "Agentic AI",
+    "serviceOther": "Other",
+    "haveQuery": "Have any query?",
+    "rightDesc": "We're here to help and answer any question you might have. We look forward to hearing from you and discussing how we can bring your digital vision to life.",
+    "addressLabel": "Address",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "letsTalk": "Let's talk",
+    "subtitle": "Let's talk about your project",
+    "form": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "projectType": "Project Type",
+      "message": "Message",
+      "submit": "Send",
+      "projectTypes": {
+        "mobile": "Mobile App",
+        "web": "Web Development",
+        "ecommerce": "E-commerce",
+        "ai": "Agentic AI",
+        "other": "Other"
+      }
+    },
+    "info": {
+      "address": "Technopole 1 Agadir Bay Morocco",
+      "phone": "+212 666 571 808",
+      "email": "contact@advancedagency.ma"
+    }
+  },
+  "footer": {
+    "tagline": "Your digital partner in Morocco",
+    "links": "Quick Links",
+    "contactInfo": "Contact",
+    "followUs": "Follow Us",
+    "copyright": "© 2025 Advanced Agency. All rights reserved."
+  },
+  "serviceDetail": {
+    "technologies": "Technologies Used",
+    "benefits": "Key Benefits",
+    "startProject": "Start a Project",
+    "backToServices": "Back to Services",
+    "interestedTitle": "Interested in this service?",
+    "interestedSubtitle": "Contact us to discuss your project",
+    "contactUs": "Contact Us",
+    "mobile": {
+      "title": "Mobile App Development",
+      "description": "Native and cross-platform iOS and Android apps built with React Native, Flutter, and native technologies for optimal performance.",
+      "fullDescription": "We create high-quality native and cross-platform mobile applications for iOS and Android. Our expertise covers React Native, Flutter, and native development, ensuring optimal performance and an exceptional user experience.",
+      "technologies": ["React Native", "Flutter", "iOS Native", "Android Native", "Firebase", "REST APIs"],
+      "benefits": [
+        "High-performance and responsive applications",
+        "Intuitive user interface",
+        "iOS and Android compatible",
+        "API and cloud service integration",
+        "Ongoing maintenance and support"
+      ]
+    },
+    "web": {
+      "title": "Web Development",
+      "description": "Modern, fast, and responsive websites using React, Next.js, Laravel, and cutting-edge web technologies.",
+      "fullDescription": "We develop modern, fast, and responsive websites that captivate your visitors. From corporate showcases to complex web applications, we use the latest technologies to create exceptional web experiences.",
+      "technologies": ["React", "Next.js", "Laravel", "Node.js", "Tailwind CSS", "TypeScript"],
+      "benefits": [
+        "Modern and responsive design",
+        "Optimized performance (SEO)",
+        "Enhanced security",
+        "Guaranteed scalability",
+        "Hosting and maintenance"
+      ]
+    },
+    "ecommerce": {
+      "title": "E-commerce Solutions",
+      "description": "We develop complete online stores using WooCommerce, WordPress, Shopify or custom-built solutions, including product management, secure payments and order management.",
+      "fullDescription": "Launch your online store with a complete and customized e-commerce solution. We handle everything from product management to secure payments, logistics, and order tracking.",
+      "technologies": ["WordPress", "WooCommerce", "Shopify", "Laravel", "React", "Stripe", "PayPal"],
+      "benefits": [
+        "Complete product management",
+        "Multiple secure payments",
+        "Real-time order tracking",
+        "Logistics integration",
+        "Analytics dashboard"
+      ]
+    },
+    "ai": {
+      "title": "Agentic AI",
+      "description": "Intelligent chatbots, automation systems, and AI-powered solutions that transform your business operations.",
+      "fullDescription": "Transform your business with artificial intelligence. We develop intelligent chatbots, automation systems, and custom AI solutions that improve efficiency and customer experience.",
+      "technologies": ["OpenAI GPT", "LangChain", "Python", "TensorFlow", "Natural Language Processing", "Machine Learning"],
+      "benefits": [
+        "Intelligent conversational chatbots",
+        "Process automation",
+        "Advanced data analysis",
+        "24/7 customer support",
+        "Personalization and continuous learning"
+      ]
+    }
+  },
+  "cta": {
+    "title": "Ready to go digital?",
+    "subtitle": "Let's discuss your project",
+    "button": "Let's talk"
+  }
+}
