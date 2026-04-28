@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useState, useEffect } from 'react';
 import AnimatedSection from '../components/AnimatedSection';
-import ceoImg from '../assets/ceo.jpg';
+import aboutImg from '../assets/about.png';
 
 const CounterAnimation = ({ end, duration = 2000, suffix = '' }) => {
   const [count, setCount] = useState(0);
@@ -52,7 +52,7 @@ const About = () => {
       <section
         className="relative min-h-[60vh] flex items-center justify-center bg-black"
         style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920')",
+          backgroundImage: `url(${aboutImg})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -92,11 +92,26 @@ const About = () => {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <img 
-                src={ceoImg} 
-                alt="CEO" 
-                className="w-full h-full object-cover rounded-2xl" 
-              />
+              <div className="relative rounded-2xl overflow-hidden h-[450px]">
+                <img 
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800"
+                  alt="Developer"
+                  className="w-full h-full object-cover"
+                />
+                
+                {/* Dark overlay */}
+                <div className="absolute inset-0 bg-black/40"></div>
+                
+                {/* Stat box bottom left */}
+                <div className="absolute bottom-8 left-8 bg-[#84cc16] rounded-2xl p-5">
+                  <p className="text-black font-black text-3xl">50+</p>
+                  <p className="text-black text-sm font-medium">Projects Done</p>
+                </div>
+                
+                {/* Corner accents */}
+                <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-[#84cc16]"></div>
+                <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-[#84cc16]"></div>
+              </div>
             </motion.div>
 
             {/* Right - Content */}

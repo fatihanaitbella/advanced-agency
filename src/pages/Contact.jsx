@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { supabase } from '../supabaseClient';
 
 const Contact = () => {
   const { t, i18n } = useTranslation();
@@ -39,7 +40,7 @@ const Contact = () => {
     return newErrors;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     const newErrors = validateForm();
@@ -48,7 +49,27 @@ const Contact = () => {
       return;
     }
 
-    // Build WhatsApp message
+    // Save to Supabase
+    try {
+      const { error } = await supabase
+        .from('contacts')
+        .insert([{
+          first_name: formData.firstName,
+          last_name: formData.lastName,
+          email: formData.email,
+          phone: formData.phone,
+          service: formData.service,
+          message: formData.message
+        }]);
+      
+      if (error) {
+        console.error('Supabase error:', error);
+      }
+    } catch (error) {
+      console.error('Error:', error);
+    }
+
+    // Always redirect to WhatsApp regardless
     const message = `Bonjour, je m'appelle ${formData.firstName} ${formData.lastName || ''}.
 Email: ${formData.email}
 Téléphone: ${formData.phone || 'Non fourni'}

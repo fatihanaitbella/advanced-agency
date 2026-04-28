@@ -4,15 +4,19 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AnimatedSection from '../components/AnimatedSection';
 import ServiceCard from '../components/ServiceCard';
+import image1 from '../assets/image1.png';
+import image2 from '../assets/image2.png';
+import image3 from '../assets/image3.png';
+import image4 from '../assets/image4.png';
 
 const Home = () => {
   const { t } = useTranslation();
   
   const heroImages = [
-    'https://advancedagency.fr/wp-content/uploads/2025/02/44b503153063467.6329428a5efb7.webp',
-    'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1920',
-    'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920',
-    'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920'
+    image1,
+    image2,
+    image3,
+    image4
   ];
 
   const [currentImage, setCurrentImage] = useState(0);
