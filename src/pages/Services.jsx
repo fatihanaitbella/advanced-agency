@@ -102,12 +102,12 @@ const Services = () => {
             <div className="flex items-center justify-center gap-3 mb-4 md:mb-6">
               <span className="w-2 h-2 bg-[#84cc16] rounded-full"></span>
               <p className="text-gray-400 text-xs md:text-sm uppercase tracking-wider">
-                Our Specialization
+                {t('services.specialization')}
               </p>
               <span className="w-2 h-2 bg-[#84cc16] rounded-full"></span>
             </div>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white">
-              Services <span className="text-white">I Provide</span>
+              {t('services.provide')}
             </h2>
           </motion.div>
 
@@ -163,17 +163,16 @@ const Services = () => {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 md:mb-8 leading-tight">
-              <span className="text-white">Let's Create an </span>
-              <span className="text-[#84cc16]">Amazing</span>
+              <span className="text-white">{t('services.ctaTitle1')}</span>
+              <span className="text-[#84cc16]">{t('services.ctaTitle2')}</span>
               <br />
-              <span className="text-white">Project </span>
-              <span className="text-[#84cc16]">Together!</span>
+              <span className="text-white">{t('services.ctaTitle3')}</span>
             </h2>
             <Link
               to="/contact"
               className="inline-block bg-[#84cc16] hover:bg-[#65a30d] text-black font-bold px-8 md:px-10 py-3 md:py-4 rounded-full transition-all hover:scale-105 uppercase text-sm tracking-wider"
             >
-              Contact Us
+              {t('services.contactBtn')}
             </Link>
           </motion.div>
         </div>

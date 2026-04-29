@@ -14,11 +14,6 @@ const Home = () => {
   const { t } = useTranslation();
   
   // Animation variants
-  const fadeLeft = {
-    hidden: { opacity: 0, x: -80 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.8 } }
-  };
-  
   const fadeRight = {
     hidden: { opacity: 0, x: 80 },
     visible: { opacity: 1, x: 0, transition: { duration: 0.8 } }
@@ -87,7 +82,8 @@ const Home = () => {
     <div className="min-h-screen bg-black">
       {/* Hero Section - Full Width Centered */}
       <section 
-        className="relative min-h-screen flex items-center justify-center bg-black overflow-hidden"
+        className="relative min-h-screen flex items-center justify-center bg-black"
+        style={{ position: 'relative', zIndex: 1 }}
       >
         {/* Background Image */}
         <div 
@@ -185,24 +181,26 @@ const Home = () => {
       </section>
 
       {/* Methodology Section */}
-      <section className="bg-black py-20">
+      <section className="bg-black py-20" style={{ position: 'relative', zIndex: 5 }}>
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             {/* LEFT - Triangle decorative */}
-            <motion.div 
-              className="flex justify-center"
-              initial="hidden"
-              whileInView="visible"
+            <motion.div
+              initial={{ opacity: 0, y: -60 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              variants={fadeLeft}
+              transition={{ duration: 1, ease: "easeOut" }}
+              className="flex justify-center items-end"
+              style={{ marginTop: '-120px', position: 'relative', zIndex: 10 }}
             >
               <div 
                 style={{
                   width: 0,
                   height: 0,
-                  borderLeft: '150px solid transparent',
-                  borderRight: '150px solid transparent',
-                  borderTop: '250px solid rgba(132,204,22,0.85)'
+                  borderLeft: '160px solid transparent',
+                  borderRight: '160px solid transparent',
+                  borderTop: '320px solid rgba(132, 204, 22, 0.75)',
+                  filter: 'drop-shadow(0 0 20px rgba(132,204,22,0.3))',
                 }}
               ></div>
             </motion.div>
@@ -279,13 +277,13 @@ const Home = () => {
       <AnimatedSection className="py-16 md:py-24 bg-black border-t border-gray-900">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 md:mb-8 uppercase">
-            Ready to start your project?
+            {t('home.ctaTitle')}
           </h2>
           <Link
             to="/contact"
             className="inline-block bg-lime hover:bg-lime-dark text-black font-bold px-8 md:px-10 py-3 md:py-4 rounded-full transition-all hover:scale-105 uppercase text-sm tracking-wider"
           >
-            Contact Us
+            {t('home.ctaBtn')}
           </Link>
         </div>
       </AnimatedSection>

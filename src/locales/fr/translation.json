@@ -39,7 +39,13 @@
       "title": "IA Agentique",
       "description": "Chatbots intelligents, systèmes d'automatisation et solutions alimentées par l'IA qui transforment vos opérations commerciales."
     },
-    "learnMore": "En savoir plus"
+    "learnMore": "En savoir plus",
+    "ctaTitle1": "Créons un ",
+    "ctaTitle2": "Projet Incroyable",
+    "ctaTitle3": "Ensemble !",
+    "contactBtn": "Contactez-nous",
+    "specialization": "Notre Spécialisation",
+    "provide": "Services que nous proposons"
   },
   "about": {
     "title": "À Propos",
@@ -237,5 +243,9 @@
   },
   "partners": {
     "title": "Nos Partenaires de Confiance"
+  },
+  "home": {
+    "ctaTitle": "Prêt à démarrer votre projet ?",
+    "ctaBtn": "Contactez-nous"
   }
 }

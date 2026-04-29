@@ -39,7 +39,13 @@
       "title": "Agentic AI",
       "description": "Intelligent chatbots, automation systems, and AI-powered solutions that transform your business operations."
     },
-    "learnMore": "Learn More"
+    "learnMore": "Learn More",
+    "ctaTitle1": "Let's Create an ",
+    "ctaTitle2": "Amazing",
+    "ctaTitle3": "Project Together!",
+    "contactBtn": "Contact Us",
+    "specialization": "Our Specialization",
+    "provide": "Services I Provide"
   },
   "about": {
     "title": "About Us",
@@ -237,5 +243,9 @@
   },
   "partners": {
     "title": "Our Trusted Partners"
+  },
+  "home": {
+    "ctaTitle": "Ready to start your project?",
+    "ctaBtn": "Contact Us"
   }
 }
