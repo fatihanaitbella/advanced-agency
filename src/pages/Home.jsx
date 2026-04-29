@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AnimatedSection from '../components/AnimatedSection';
 import ServiceCard from '../components/ServiceCard';
+import PartnersSlider from '../components/PartnersSlider';
 import image1 from '../assets/image1.png';
 import image2 from '../assets/image2.png';
 import image3 from '../assets/image3.png';
@@ -11,6 +12,17 @@ import image4 from '../assets/image4.png';
 
 const Home = () => {
   const { t } = useTranslation();
+  
+  // Animation variants
+  const fadeLeft = {
+    hidden: { opacity: 0, x: -80 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.8 } }
+  };
+  
+  const fadeRight = {
+    hidden: { opacity: 0, x: 80 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.8 } }
+  };
   
   const heroImages = [
     image1,
@@ -76,82 +88,85 @@ const Home = () => {
       {/* Hero Section - Full Width Centered */}
       <section 
         className="relative min-h-screen flex items-center justify-center bg-black overflow-hidden"
-        style={{
-          backgroundImage: `url(${heroImages[currentImage]})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          transition: 'background-image 1s ease-in-out'
-        }}
       >
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url(${heroImages[currentImage]})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            transition: 'background-image 1s ease-in-out'
+          }}
+        ></div>
+
         {/* Dark overlay */}
         <div className="absolute inset-0 bg-black/60"></div>
         
-        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center pt-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+        {/* Content */}
+        <div className="relative z-10 flex flex-col items-center justify-center min-h-screen text-center px-4 gap-6 max-w-7xl mx-auto py-20">
+          {/* Small Label */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="text-lime text-xs md:text-sm tracking-wide"
           >
-            {/* Small Label */}
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="text-lime text-xs md:text-sm mb-6 md:mb-8 tracking-wide"
-            >
-              {t('hero.label')}
-            </motion.p>
+            {t('hero.label')}
+          </motion.p>
 
-            {/* Large Heading */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-6 md:mb-8">
-              <motion.span
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-                className="block text-white"
-              >
-                {t('hero.title1')}
-              </motion.span>
-              <motion.span
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="block text-lime"
-              >
-                {t('hero.title2')}
-              </motion.span>
-            </h1>
-
-            {/* Paragraph */}
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
-              className="text-gray-400 text-base md:text-lg leading-relaxed mb-8 md:mb-10 max-w-2xl mx-auto px-4"
+          {/* Large Heading */}
+          <h1 
+            style={{ fontFamily: "'Playfair Display', serif" }} 
+            className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight max-w-4xl"
+          >
+            <motion.span
+              initial={{ opacity: 0, x: -80 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-white block"
             >
-              {t('hero.subtitle')}
-            </motion.p>
-
-            {/* Buttons */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.8 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center px-4"
+              {t('hero.title1')}
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, x: 80 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+              className="text-[#84cc16] block"
             >
-              <Link
-                to="/contact"
-                className="bg-lime hover:bg-lime-dark text-black font-bold px-6 md:px-8 py-3 md:py-4 rounded-full transition-all hover:scale-105 w-full sm:w-auto text-center"
-              >
-                {t('hero.cta')}
-              </Link>
-              <Link
-                to="/services"
-                className="border-2 border-white text-white hover:bg-white hover:text-black font-bold px-6 md:px-8 py-3 md:py-4 rounded-full transition-all w-full sm:w-auto text-center"
-              >
-                {t('hero.cta2')}
-              </Link>
-            </motion.div>
+              {t('hero.title2')}
+            </motion.span>
+          </h1>
+
+          {/* Paragraph */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.6 }}
+            className="text-gray-300 text-base md:text-lg leading-relaxed max-w-2xl"
+          >
+            {t('hero.subtitle')}
+          </motion.p>
+
+          {/* Buttons */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center mt-4"
+          >
+            <Link
+              to="/contact"
+              className="bg-lime hover:bg-lime-dark text-black font-bold px-6 md:px-8 py-3 md:py-4 rounded-full transition-all hover:scale-105 text-center"
+            >
+              {t('hero.cta')}
+            </Link>
+            <Link
+              to="/services"
+              className="border-2 border-white text-white hover:bg-white hover:text-black font-bold px-6 md:px-8 py-3 md:py-4 rounded-full transition-all text-center"
+            >
+              {t('hero.cta2')}
+            </Link>
           </motion.div>
         </div>
 
@@ -170,43 +185,76 @@ const Home = () => {
       </section>
 
       {/* Methodology Section */}
-      <AnimatedSection className="py-16 md:py-24 bg-black">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
-            {/* Left - Decorative Triangle */}
-            <div className="flex justify-center lg:justify-start">
-              <div className="w-0 h-0 border-l-[150px] border-l-transparent border-r-[150px] border-r-transparent border-t-[260px] border-t-lime opacity-80"></div>
-            </div>
+      <section className="bg-black py-20">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            {/* LEFT - Triangle decorative */}
+            <motion.div 
+              className="flex justify-center"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeLeft}
+            >
+              <div 
+                style={{
+                  width: 0,
+                  height: 0,
+                  borderLeft: '150px solid transparent',
+                  borderRight: '150px solid transparent',
+                  borderTop: '250px solid rgba(132,204,22,0.85)'
+                }}
+              ></div>
+            </motion.div>
 
-            {/* Right - Content */}
-            <div>
-              <p className="text-lime text-xs uppercase tracking-widest mb-4 md:mb-6">
+            {/* RIGHT - Text */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeRight}
+            >
+              <p className="text-[#84cc16] text-xs tracking-widest uppercase mb-6">
                 • OUR METHODOLOGY : FROM INSIGHT TO ACTIVATION
               </p>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold uppercase mb-3 md:mb-4">
-                <span className="text-white block">APPLICATION</span>
-                <span className="text-white block">MOBILE</span>
+              <h2 
+                className="text-white text-5xl font-bold uppercase mb-3" 
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                APPLICATION MOBILE
               </h2>
-              <p className="text-gray-400 text-lg md:text-xl uppercase tracking-wide">
+              <h3 className="text-gray-400 text-4xl uppercase tracking-wide">
                 BRAND INNOVATION
-              </p>
-            </div>
+              </h3>
+            </motion.div>
           </div>
         </div>
-      </AnimatedSection>
+      </section>
 
       {/* Services Section */}
       <AnimatedSection className="py-16 md:py-24 bg-black">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           {/* Section Label & Title */}
           <div className="mb-12 md:mb-16">
-            <p className="text-lime text-xs uppercase tracking-widest mb-4 md:mb-6">
+            <motion.p 
+              className="text-lime text-xs uppercase tracking-widest mb-4 md:mb-6"
+              initial={{ opacity: 0, x: -60 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+            >
               • CORE SERVICES
-            </p>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold uppercase">
+            </motion.p>
+            <motion.h2 
+              className="text-4xl md:text-5xl lg:text-6xl font-bold uppercase"
+              initial={{ opacity: 0, x: -60 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+            >
               <span className="text-white block">DISCOVER OUR</span>
               <span className="text-gray-400 block">CAPABILITIES</span>
-            </h2>
+            </motion.h2>
           </div>
           
           {/* Services Grid */}
@@ -214,10 +262,10 @@ const Home = () => {
             {services.map((service, index) => (
               <motion.div
                 key={service.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
                 viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.15 }}
                 className="h-full"
               >
                 <ServiceCard {...service} serviceId={service.id} />
@@ -241,6 +289,9 @@ const Home = () => {
           </Link>
         </div>
       </AnimatedSection>
+
+      {/* Partners Section */}
+      <PartnersSlider />
     </div>
   );
 };

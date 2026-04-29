@@ -146,39 +146,68 @@ const Navbar = () => {
 
       {/* Fullscreen Menu Overlay */}
       {menuOpen && (
-        <div className="fixed inset-0 bg-black z-50 flex flex-col items-center justify-center">
+        <div className="fixed inset-0 bg-[#0a0a0a] z-50 flex flex-col p-8">
+          {/* Close button top right */}
           <button
             onClick={() => setMenuOpen(false)}
-            className="absolute top-6 right-6 text-white text-3xl hover:text-[#84cc16]"
+            className="absolute top-6 right-6 text-white text-2xl hover:text-[#84cc16]"
           >
             ✕
           </button>
-          <nav className="flex flex-col items-center gap-8">
-            <Link
-              to="/"
-              onClick={() => setMenuOpen(false)}
-              className="text-white text-5xl font-bold hover:text-[#84cc16] transition-colors uppercase"
+
+          {/* Logo top left */}
+          <div className="mb-12">
+            <div className="flex flex-col">
+              <div className="flex items-center leading-none">
+                <span className="text-white font-black text-3xl tracking-tight">AD</span>
+                <span 
+                  style={{
+                    display: 'inline-block',
+                    width: 0, 
+                    height: 0,
+                    borderLeft: '7px solid transparent',
+                    borderRight: '7px solid transparent',
+                    borderTop: '12px solid #84cc16',
+                    margin: '0 1px',
+                    position: 'relative',
+                    top: '-4px'
+                  }}
+                ></span>
+                <span className="text-white font-black text-3xl tracking-tight">ANCED</span>
+              </div>
+              <div className="text-[#84cc16] text-xs font-semibold tracking-[0.4em] mt-[-2px]">
+                AGENCY
+              </div>
+            </div>
+          </div>
+
+          {/* Nav links */}
+          <nav className="flex flex-col gap-6">
+            <Link 
+              to="/" 
+              onClick={() => setMenuOpen(false)} 
+              className="text-[#84cc16] text-xl font-semibold hover:text-white transition-colors"
             >
               Home
             </Link>
-            <Link
-              to="/about"
-              onClick={() => setMenuOpen(false)}
-              className="text-white text-5xl font-bold hover:text-[#84cc16] transition-colors uppercase"
+            <Link 
+              to="/about" 
+              onClick={() => setMenuOpen(false)} 
+              className="text-white text-xl hover:text-[#84cc16] transition-colors"
             >
               About
             </Link>
-            <Link
-              to="/services"
-              onClick={() => setMenuOpen(false)}
-              className="text-white text-5xl font-bold hover:text-[#84cc16] transition-colors uppercase"
+            <Link 
+              to="/services" 
+              onClick={() => setMenuOpen(false)} 
+              className="text-white text-xl hover:text-[#84cc16] transition-colors"
             >
               Services
             </Link>
-            <Link
-              to="/contact"
-              onClick={() => setMenuOpen(false)}
-              className="text-white text-5xl font-bold hover:text-[#84cc16] transition-colors uppercase"
+            <Link 
+              to="/contact" 
+              onClick={() => setMenuOpen(false)} 
+              className="text-white text-xl hover:text-[#84cc16] transition-colors"
             >
               Contact
             </Link>
