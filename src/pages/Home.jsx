@@ -113,7 +113,7 @@ const Home = () => {
 
           {/* Large Heading */}
           <h1 
-            style={{ fontFamily: "'Playfair Display', serif" }} 
+            style={{ fontFamily: "'Bodoni Moda', serif" }} 
             className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight max-w-4xl"
           >
             <motion.span
