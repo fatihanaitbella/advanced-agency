@@ -118,11 +118,16 @@ const Services = () => {
               return (
                 <motion.div
                   key={service.id}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  className="bg-[#111111] border-l-4 border-[#84cc16] p-6 md:p-8 rounded-lg hover:bg-[#1a1a1a] transition-colors group h-full flex flex-col">
+                  transition={{ duration: 0.6, delay: index * 0.15 }}
+                  whileHover={{ y: -8, transition: { duration: 0.2 } }}
+                  className="bg-[#111] rounded-2xl p-6 md:p-8 h-full flex flex-col border border-[#1f2937] hover:border-[#84cc16] transition-all duration-300 cursor-pointer group"
+                  style={{ boxShadow: 'none' }}
+                  onMouseEnter={e => e.currentTarget.style.boxShadow = '0 8px 30px rgba(132,204,22,0.15)'}
+                  onMouseLeave={e => e.currentTarget.style.boxShadow = 'none'}
+                >
                   {/* Icon */}
                   <div className="w-14 h-14 md:w-16 md:h-16 bg-[#1a1a1a] rounded-full flex items-center justify-center mb-4 md:mb-6 group-hover:bg-[#84cc16] transition-colors">
                     <IconComponent className="w-7 h-7 md:w-8 md:h-8 text-white" />

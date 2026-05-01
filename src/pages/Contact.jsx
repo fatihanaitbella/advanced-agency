@@ -15,6 +15,44 @@ const Contact = () => {
   });
 
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Sanitize input to prevent XSS / injection
+  const sanitizeInput = (value) => {
+    return value
+      .replace(/[<>]/g, '')           // Remove HTML tags
+      .replace(/javascript:/gi, '')   // Remove JS injection
+      .replace(/on\w+=/gi, '')        // Remove event handlers
+      .replace(/['"`;]/g, '')         // Remove SQL special chars
+      .trim();
+  };
+
+  // Full validation
+  const validateForm = () => {
+    const errors = {};
+
+    if (!formData.firstName || formData.firstName.length < 2)
+      errors.firstName = t('contact.errorName');
+
+    if (!formData.lastName || formData.lastName.length < 2)
+      errors.lastName = t('contact.errorLastName');
+
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!formData.email || !emailRegex.test(formData.email))
+      errors.email = t('contact.errorEmail');
+
+    const phoneRegex = /^[+]?[0-9\s\-()]{8,15}$/;
+    if (!formData.phone || !phoneRegex.test(formData.phone))
+      errors.phone = t('contact.errorPhone');
+
+    if (!formData.service)
+      errors.service = t('contact.errorService');
+
+    if (!formData.message || formData.message.length < 10)
+      errors.message = t('contact.errorMessage');
+
+    return errors;
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -24,71 +62,48 @@ const Contact = () => {
     }
   };
 
-  const validateForm = () => {
-    const newErrors = {};
-    
-    if (!formData.firstName.trim()) {
-      newErrors.firstName = 'Required';
-    }
-    
-    if (!formData.email.trim()) {
-      newErrors.email = 'Required';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Invalid email';
-    }
-    
-    return newErrors;
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    const newErrors = validateForm();
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
+
+    const validationErrors = validateForm();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
       return;
     }
 
+    setIsSubmitting(true);
+    setErrors({});
+
+    // Sanitize all inputs before sending
+    const sanitizedData = {
+      first_name: sanitizeInput(formData.firstName),
+      last_name:  sanitizeInput(formData.lastName),
+      email:      sanitizeInput(formData.email),
+      phone:      sanitizeInput(formData.phone),
+      service:    sanitizeInput(formData.service),
+      message:    sanitizeInput(formData.message)
+    };
+
     // Save to Supabase
     try {
-      const { error } = await supabase
-        .from('contacts')
-        .insert([{
-          first_name: formData.firstName,
-          last_name: formData.lastName,
-          email: formData.email,
-          phone: formData.phone,
-          service: formData.service,
-          message: formData.message
-        }]);
-      
-      if (error) {
-        console.error('Supabase error:', error);
-      }
+      const { error } = await supabase.from('contacts').insert([sanitizedData]);
+      if (error) console.error('Supabase error:', error);
     } catch (error) {
       console.error('Error:', error);
     }
 
-    // Always redirect to WhatsApp regardless
-    const message = `Bonjour, je m'appelle ${formData.firstName} ${formData.lastName || ''}.
-Email: ${formData.email}
-Téléphone: ${formData.phone || 'Non fourni'}
-Service demandé: ${formData.service || 'Non spécifié'}
-Message: ${formData.message || 'Aucun message'}`;
+    // WhatsApp redirect
+    const message = `Bonjour, je m'appelle ${sanitizedData.first_name} ${sanitizedData.last_name}.
+Email: ${sanitizedData.email}
+Téléphone: ${sanitizedData.phone}
+Service demandé: ${sanitizedData.service}
+Message: ${sanitizedData.message}`;
 
-    // Open WhatsApp
-    const whatsappUrl = `https://wa.me/212666571808?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
+    window.open(`https://wa.me/212666571808?text=${encodeURIComponent(message)}`, '_blank');
 
     // Reset form
-    setFormData({
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-      service: '',
-      message: ''
-    });
+    setFormData({ firstName: '', lastName: '', email: '', phone: '', service: '', message: '' });
+    setIsSubmitting(false);
   };
 
   return (
@@ -152,9 +167,7 @@ Message: ${formData.message || 'Aucun message'}`;
                       errors.firstName ? 'border-red-500' : 'border-gray-800'
                     } rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#84cc16] transition-colors`}
                   />
-                  {errors.firstName && (
-                    <p className="mt-1 text-sm text-red-500">{errors.firstName}</p>
-                  )}
+                  {errors.firstName && <p className="text-red-500 text-xs mt-1">{errors.firstName}</p>}
                 </div>
 
                 {/* Last Name */}
@@ -165,8 +178,11 @@ Message: ${formData.message || 'Aucun message'}`;
                     placeholder={t('contact.formLastName')}
                     value={formData.lastName}
                     onChange={handleChange}
-                    className="w-full px-6 py-4 bg-[#111111] border border-gray-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#84cc16] transition-colors"
+                    className={`w-full px-6 py-4 bg-[#111111] border ${
+                      errors.lastName ? 'border-red-500' : 'border-gray-800'
+                    } rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#84cc16] transition-colors`}
                   />
+                  {errors.lastName && <p className="text-red-500 text-xs mt-1">{errors.lastName}</p>}
                 </div>
 
                 {/* Email */}
@@ -181,9 +197,7 @@ Message: ${formData.message || 'Aucun message'}`;
                       errors.email ? 'border-red-500' : 'border-gray-800'
                     } rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#84cc16] transition-colors`}
                   />
-                  {errors.email && (
-                    <p className="mt-1 text-sm text-red-500">{errors.email}</p>
-                  )}
+                  {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                 </div>
 
                 {/* Phone */}
@@ -194,8 +208,11 @@ Message: ${formData.message || 'Aucun message'}`;
                     placeholder={t('contact.formPhone')}
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-6 py-4 bg-[#111111] border border-gray-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#84cc16] transition-colors"
+                    className={`w-full px-6 py-4 bg-[#111111] border ${
+                      errors.phone ? 'border-red-500' : 'border-gray-800'
+                    } rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#84cc16] transition-colors`}
                   />
+                  {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
                 </div>
 
                 {/* Project Type */}
@@ -204,7 +221,9 @@ Message: ${formData.message || 'Aucun message'}`;
                     name="service"
                     value={formData.service}
                     onChange={handleChange}
-                    className="w-full px-6 py-4 bg-[#111111] border border-gray-800 rounded-lg text-white focus:outline-none focus:border-[#84cc16] transition-colors"
+                    className={`w-full px-6 py-4 bg-[#111111] border ${
+                      errors.service ? 'border-red-500' : 'border-gray-800'
+                    } rounded-lg text-white focus:outline-none focus:border-[#84cc16] transition-colors`}
                   >
                     <option value="">{t('contact.selectService')}</option>
                     <option value="Mobile App">{t('contact.serviceMobile')}</option>
@@ -213,6 +232,7 @@ Message: ${formData.message || 'Aucun message'}`;
                     <option value="Agentic AI">{t('contact.serviceAI')}</option>
                     <option value="Other">{t('contact.serviceOther')}</option>
                   </select>
+                  {errors.service && <p className="text-red-500 text-xs mt-1">{errors.service}</p>}
                 </div>
 
                 {/* Message */}
@@ -223,16 +243,24 @@ Message: ${formData.message || 'Aucun message'}`;
                     value={formData.message}
                     onChange={handleChange}
                     rows={5}
-                    className="w-full px-6 py-4 bg-[#111111] border border-gray-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#84cc16] transition-colors resize-none"
+                    className={`w-full px-6 py-4 bg-[#111111] border ${
+                      errors.message ? 'border-red-500' : 'border-gray-800'
+                    } rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#84cc16] transition-colors resize-none`}
                   />
+                  {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
                 </div>
 
                 {/* Submit Button */}
                 <button
                   type="submit"
-                  className="w-full bg-[#84cc16] hover:bg-[#65a30d] text-black font-bold py-4 rounded-lg transition-all hover:scale-105"
+                  disabled={isSubmitting}
+                  className={`w-full py-4 rounded-lg font-bold text-black transition-all ${
+                    isSubmitting
+                      ? 'bg-gray-500 cursor-not-allowed'
+                      : 'bg-[#84cc16] hover:bg-[#65a30d] hover:scale-105'
+                  }`}
                 >
-                  {t('contact.formSend')}
+                  {isSubmitting ? t('contact.sending') : t('contact.formSend')}
                 </button>
               </form>
             </motion.div>
